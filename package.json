@@ -1,0 +1,31 @@
+{
+  "name": "api-estudante-bloom",
+  "version": "4.1.0",
+  "description": "API de Estudante Bloom V4 - diário com filtros e marca-páginas, integração de pagamentos de eventos, comunicados e recursos acadêmicos",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "test": "node --test",
+    "check": "node scripts-check.js"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "dependencies": {
+    "@azure/storage-blob": "12.33.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "knex": "^3.1.0",
+    "multer": "^2.0.2",
+    "mysql2": "^3.14.0",
+    "swagger-ui-express": "^5.0.1",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "azurite": "^3.37.0"
+  }
+}

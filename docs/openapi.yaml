@@ -1,0 +1,6329 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Bloom - API de Estudante",
+    "version": "4.1.0",
+    "description": "API de Estudante Bloom V4"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8081/v1/bloom/estudante",
+      "description": "Desenvolvimento local"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Academico"
+    },
+    {
+      "name": "Anotacoes"
+    },
+    {
+      "name": "Aulas"
+    },
+    {
+      "name": "Autenticacao"
+    },
+    {
+      "name": "Avaliacoes"
+    },
+    {
+      "name": "Calendario"
+    },
+    {
+      "name": "Capivara"
+    },
+    {
+      "name": "Catalogos"
+    },
+    {
+      "name": "Denuncias"
+    },
+    {
+      "name": "Diario"
+    },
+    {
+      "name": "Eventos"
+    },
+    {
+      "name": "Exercicios"
+    },
+    {
+      "name": "Feed"
+    },
+    {
+      "name": "Gamificacao"
+    },
+    {
+      "name": "Inicio"
+    },
+    {
+      "name": "Instituicoes"
+    },
+    {
+      "name": "Integracao interna"
+    },
+    {
+      "name": "Musicas"
+    },
+    {
+      "name": "Notificacoes"
+    },
+    {
+      "name": "Perfil"
+    },
+    {
+      "name": "Pomodoro"
+    },
+    {
+      "name": "Preferencias"
+    },
+    {
+      "name": "Redes de apoio"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "integrationKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Bloom-Integration-Key"
+      }
+    },
+    "schemas": {
+      "RespostaBloom": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "boolean"
+          },
+          "status_code": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "response": {
+            "type": "object",
+            "description": "Dados agrupados por módulos, como aluno, instituicao, aulas, eventos, feed e notificacoes."
+          }
+        }
+      },
+      "ErroBloom": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "boolean"
+          },
+          "status_code": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "response": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/autenticacao/cadastro/aluno": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Cadastrar estudante",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/autenticacao/cadastro/social": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Cadastrar com provedor social",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/autenticacao/login": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Entrar com e-mail e senha",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/autenticacao/login/social": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Entrar com provedor social",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/autenticacao/recuperar-senha": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Solicitar código de recuperação",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/autenticacao/recuperar-senha/validar-codigo": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Validar código de recuperação",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/autenticacao/recuperar-senha/redefinir": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Redefinir senha",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/autenticacao/refresh-token": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Renovar tokens",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/autenticacao/me": {
+      "get": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Consultar sessão autenticada",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        }
+      }
+    },
+    "/inicio": {
+      "get": {
+        "tags": [
+          "Inicio"
+        ],
+        "summary": "Consultar Home agrupada por módulos",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/perfil": {
+      "get": {
+        "tags": [
+          "Perfil"
+        ],
+        "summary": "Consultar perfil do estudante",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Perfil"
+        ],
+        "summary": "Atualizar perfil e foto/banner",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instituicoes": {
+      "get": {
+        "tags": [
+          "Instituicoes"
+        ],
+        "summary": "Listar instituições vinculadas",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/instituicoes/codigo/{codigo}": {
+      "get": {
+        "tags": [
+          "Instituicoes"
+        ],
+        "summary": "Consultar instituição por código",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "codigo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/instituicoes/vinculos": {
+      "post": {
+        "tags": [
+          "Instituicoes"
+        ],
+        "summary": "Vincular estudante a instituição",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instituicoes/vinculos/{id}": {
+      "delete": {
+        "tags": [
+          "Instituicoes"
+        ],
+        "summary": "Desvincular estudante",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/instituicoes/{id}/contexto": {
+      "get": {
+        "tags": [
+          "Instituicoes"
+        ],
+        "summary": "Consultar contexto da instituição",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/instituicoes/{id}/preferencias": {
+      "patch": {
+        "tags": [
+          "Instituicoes"
+        ],
+        "summary": "Atualizar preferências do vínculo",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/academico/cursos": {
+      "get": {
+        "tags": [
+          "Academico"
+        ],
+        "summary": "Listar cursos",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/academico/turmas": {
+      "get": {
+        "tags": [
+          "Academico"
+        ],
+        "summary": "Listar turmas do estudante",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/academico/grade-horaria": {
+      "get": {
+        "tags": [
+          "Academico"
+        ],
+        "summary": "Consultar grade semanal",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/academico/aulas": {
+      "get": {
+        "tags": [
+          "Academico"
+        ],
+        "summary": "Listar aulas por data ou período",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/academico/aulas/{id}": {
+      "get": {
+        "tags": [
+          "Academico"
+        ],
+        "summary": "Consultar contexto de uma aula",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/aulas": {
+      "get": {
+        "tags": [
+          "Aulas"
+        ],
+        "summary": "Listar aulas do estudante",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/aulas/{id}": {
+      "get": {
+        "tags": [
+          "Aulas"
+        ],
+        "summary": "Consultar aula",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/avaliacoes/aulas": {
+      "get": {
+        "tags": [
+          "Avaliacoes"
+        ],
+        "summary": "Listar avaliações de aula",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Avaliacoes"
+        ],
+        "summary": "Criar avaliação com anexos",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/avaliacoes/aulas/{id}": {
+      "get": {
+        "tags": [
+          "Avaliacoes"
+        ],
+        "summary": "Consultar avaliação",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Avaliacoes"
+        ],
+        "summary": "Atualizar avaliação",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Avaliacoes"
+        ],
+        "summary": "Excluir avaliação",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/eventos": {
+      "get": {
+        "tags": [
+          "Eventos"
+        ],
+        "summary": "Listar eventos institucionais",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/eventos/{id}": {
+      "get": {
+        "tags": [
+          "Eventos"
+        ],
+        "summary": "Consultar evento",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/eventos/{id}/participacao": {
+      "post": {
+        "tags": [
+          "Eventos"
+        ],
+        "summary": "Confirmar participação",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Eventos"
+        ],
+        "summary": "Cancelar participação",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/feed": {
+      "get": {
+        "tags": [
+          "Feed"
+        ],
+        "summary": "Listar publicações do feed",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/feed/publicacoes/{id}": {
+      "get": {
+        "tags": [
+          "Feed"
+        ],
+        "summary": "Consultar notícia/publicação",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/feed/publicacoes/{id}/visualizacao": {
+      "post": {
+        "tags": [
+          "Feed"
+        ],
+        "summary": "Registrar leitura",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feed/publicacoes/{id}/interacoes": {
+      "get": {
+        "tags": [
+          "Feed"
+        ],
+        "summary": "Listar comentários e perguntas",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/feed/publicacoes/{id}/curtida": {
+      "post": {
+        "tags": [
+          "Feed"
+        ],
+        "summary": "Curtir publicação",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Feed"
+        ],
+        "summary": "Remover curtida da publicação",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/feed/publicacoes/{id}/comentarios": {
+      "post": {
+        "tags": [
+          "Feed"
+        ],
+        "summary": "Comentar publicação",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feed/publicacoes/{id}/perguntas": {
+      "post": {
+        "tags": [
+          "Feed"
+        ],
+        "summary": "Enviar pergunta",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feed/publicacoes/{id}/minhas-perguntas": {
+      "get": {
+        "tags": [
+          "Feed"
+        ],
+        "summary": "Listar perguntas do estudante",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/feed/comentarios/{id}/curtida": {
+      "post": {
+        "tags": [
+          "Feed"
+        ],
+        "summary": "Curtir comentário",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Feed"
+        ],
+        "summary": "Remover curtida do comentário",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/feed/comentarios/{id}/respostas": {
+      "post": {
+        "tags": [
+          "Feed"
+        ],
+        "summary": "Responder comentário",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feed/comentarios/{id}": {
+      "delete": {
+        "tags": [
+          "Feed"
+        ],
+        "summary": "Remover comentário próprio",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/redes-apoio": {
+      "get": {
+        "tags": [
+          "Redes de apoio"
+        ],
+        "summary": "Pesquisar redes de apoio",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/redes-apoio/{id}": {
+      "get": {
+        "tags": [
+          "Redes de apoio"
+        ],
+        "summary": "Consultar detalhes de rede de apoio",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/redes-apoio/{id}/minha-avaliacao": {
+      "get": {
+        "tags": [
+          "Redes de apoio"
+        ],
+        "summary": "Consultar avaliação enviada",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/redes-apoio/{id}/avaliacoes": {
+      "post": {
+        "tags": [
+          "Redes de apoio"
+        ],
+        "summary": "Avaliar rede de apoio",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/denuncias/catalogos": {
+      "get": {
+        "tags": [
+          "Denuncias"
+        ],
+        "summary": "Listar catálogos para denúncia",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/denuncias": {
+      "post": {
+        "tags": [
+          "Denuncias"
+        ],
+        "summary": "Criar denúncia com até quatro evidências",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Denuncias"
+        ],
+        "summary": "Listar denúncias próprias",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/denuncias/{id}": {
+      "get": {
+        "tags": [
+          "Denuncias"
+        ],
+        "summary": "Consultar denúncia própria",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/denuncias/{id}/identificar": {
+      "patch": {
+        "tags": [
+          "Denuncias"
+        ],
+        "summary": "Compartilhar identidade voluntariamente",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/denuncias/{id}/encerrar": {
+      "patch": {
+        "tags": [
+          "Denuncias"
+        ],
+        "summary": "Encerrar denúncia",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/denuncias/{id}/mensagens": {
+      "get": {
+        "tags": [
+          "Denuncias"
+        ],
+        "summary": "Consultar mensagens do chat",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Denuncias"
+        ],
+        "summary": "Enviar mensagem no chat",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/diarios": {
+      "get": {
+        "tags": [
+          "Diario"
+        ],
+        "summary": "Listar registros do diário",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Busca por texto no relato, período personalizado ou atalho, instituição, humor e registros marcados. Datas seguem o calendário America/Sao_Paulo.",
+        "parameters": [
+          {
+            "name": "busca",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "description": "Palavra ou trecho procurado em relato_do_dia."
+          },
+          {
+            "name": "data_inicio",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Início do intervalo personalizado (usar junto com data_fim)."
+          },
+          {
+            "name": "data_fim",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Fim do intervalo personalizado (usar junto com data_inicio)."
+          },
+          {
+            "name": "periodo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "hoje",
+                "esta_semana",
+                "este_mes"
+              ]
+            },
+            "description": "Atalho de período; não combinar com datas personalizadas."
+          },
+          {
+            "name": "id_instituicao",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Filtra os registros associados à instituição."
+          },
+          {
+            "name": "humor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Um ou mais códigos/nomes permitidos, separados por vírgula: muito_bem,bem,normal,nao_muito_bem,sobrecarregado."
+          },
+          {
+            "name": "marcados",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Quando true, retorna somente registros marcados."
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Diario"
+        ],
+        "summary": "Criar registro e anexos",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "properties": {
+                  "data_hora_registro": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "relato_do_dia": {
+                    "type": "string"
+                  },
+                  "id_humor": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      6
+                    ]
+                  },
+                  "marca_pagina": {
+                    "type": "boolean"
+                  },
+                  "nome_marca_pagina": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "cor_marca_pagina": {
+                    "type": "string",
+                    "enum": [
+                      "verde",
+                      "lavanda",
+                      "terra-cota",
+                      "lago",
+                      "ambar",
+                      "rosa"
+                    ]
+                  },
+                  "id_instituicao": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "fotos": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "fatores_impacto": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "audio_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "fotos_arquivo": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "audio": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "description": "Ao marcar um registro, informe nome_marca_pagina e uma das seis cores textuais permitidas. Não enviar hexadecimal."
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "X-Platform",
+          "in": "header",
+          "required": false,
+          "description": "Enviar android no aplicativo Bloom Mobile. A Web não envia este cabeçalho e preserva seu fluxo atual.",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "android"
+            ]
+          }
+        },
+        {
+          "name": "X-Bloom-Diario-Token",
+          "in": "header",
+          "required": false,
+          "description": "diario_access_token emitido pela API de Autenticação V4. Obrigatório em Android quando existir dispositivo ativo com diario_habilitado=1.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "/diarios/{id}": {
+      "get": {
+        "tags": [
+          "Diario"
+        ],
+        "summary": "Consultar registro",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Diario"
+        ],
+        "summary": "Atualizar registro",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "properties": {
+                  "data_hora_registro": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "relato_do_dia": {
+                    "type": "string"
+                  },
+                  "id_humor": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      6
+                    ]
+                  },
+                  "marca_pagina": {
+                    "type": "boolean"
+                  },
+                  "nome_marca_pagina": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "cor_marca_pagina": {
+                    "type": "string",
+                    "enum": [
+                      "verde",
+                      "lavanda",
+                      "terra-cota",
+                      "lago",
+                      "ambar",
+                      "rosa"
+                    ]
+                  },
+                  "id_instituicao": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "fotos": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "fatores_impacto": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "audio_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "fotos_arquivo": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "audio": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "description": "Campos parciais do diário. Se modificar o marca-página mantendo-o marcado, informe nome e cor válidos."
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Diario"
+        ],
+        "summary": "Excluir registro",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "X-Platform",
+          "in": "header",
+          "required": false,
+          "description": "Enviar android no aplicativo Bloom Mobile. A Web não envia este cabeçalho e preserva seu fluxo atual.",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "android"
+            ]
+          }
+        },
+        {
+          "name": "X-Bloom-Diario-Token",
+          "in": "header",
+          "required": false,
+          "description": "diario_access_token emitido pela API de Autenticação V4. Obrigatório em Android quando existir dispositivo ativo com diario_habilitado=1.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "/calendario/compromissos": {
+      "get": {
+        "tags": [
+          "Calendario"
+        ],
+        "summary": "Listar compromissos",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Calendario"
+        ],
+        "summary": "Criar compromisso",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "titulo",
+                  "data_e_hora"
+                ],
+                "properties": {
+                  "titulo": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "example": "Estudar para a prova"
+                  },
+                  "data_e_hora": {
+                    "type": "string",
+                    "example": "2026-11-22 14:00:00"
+                  },
+                  "descricao": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "expectativa": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "id_humor_antes": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "icone": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Imagem opcional enviada como arquivo."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/calendario/compromissos/{id}": {
+      "get": {
+        "tags": [
+          "Calendario"
+        ],
+        "summary": "Consultar compromisso",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Calendario"
+        ],
+        "summary": "Atualizar compromisso",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "titulo": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "data_e_hora": {
+                    "type": "string",
+                    "example": "2026-11-22 14:00:00"
+                  },
+                  "descricao": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "expectativa": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "id_humor_antes": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "icone": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Imagem opcional para substituir a atual."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Calendario"
+        ],
+        "summary": "Excluir compromisso",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/calendario/compromissos/{id}/concluir": {
+      "post": {
+        "tags": [
+          "Calendario"
+        ],
+        "summary": "Concluir compromisso",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/calendario/compromissos/{id}/etapas": {
+      "get": {
+        "tags": [
+          "Calendario"
+        ],
+        "summary": "Listar etapas",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Calendario"
+        ],
+        "summary": "Criar etapa",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/calendario/compromissos/{id}/etapas/{idEtapa}": {
+      "patch": {
+        "tags": [
+          "Calendario"
+        ],
+        "summary": "Atualizar etapa",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "idEtapa",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Calendario"
+        ],
+        "summary": "Remover etapa",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "idEtapa",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/pomodoro/configuracoes": {
+      "get": {
+        "tags": [
+          "Pomodoro"
+        ],
+        "summary": "Listar configurações Pomodoro",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/pomodoro/tarefas": {
+      "get": {
+        "tags": [
+          "Pomodoro"
+        ],
+        "summary": "Listar tarefas Pomodoro",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Pomodoro"
+        ],
+        "summary": "Criar tarefa Pomodoro",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pomodoro/tarefas/{id}": {
+      "patch": {
+        "tags": [
+          "Pomodoro"
+        ],
+        "summary": "Atualizar tarefa Pomodoro",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Pomodoro"
+        ],
+        "summary": "Excluir tarefa Pomodoro",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/pomodoro/tarefas/{id}/ciclos/concluir": {
+      "post": {
+        "tags": [
+          "Pomodoro"
+        ],
+        "summary": "Concluir ciclo Pomodoro",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/anotacoes": {
+      "get": {
+        "tags": [
+          "Anotacoes"
+        ],
+        "summary": "Listar anotações",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Anotacoes"
+        ],
+        "summary": "Criar anotação",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "titulo",
+                  "id_categoria_anotacao"
+                ],
+                "properties": {
+                  "titulo": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "id_categoria_anotacao": {
+                    "type": "integer"
+                  },
+                  "texto_conteudo": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "url_foto_capa": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "URL alternativa; não deve ser enviada junto com o arquivo icone."
+                  },
+                  "icone": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Imagem opcional para a capa da anotação."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/anotacoes/{id}": {
+      "get": {
+        "tags": [
+          "Anotacoes"
+        ],
+        "summary": "Consultar anotação",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Anotacoes"
+        ],
+        "summary": "Atualizar anotação",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "titulo": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "id_categoria_anotacao": {
+                    "type": "integer"
+                  },
+                  "texto_conteudo": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "url_foto_capa": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "URL alternativa; não deve ser enviada junto com o arquivo icone."
+                  },
+                  "icone": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Nova imagem para substituir a capa atual."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Anotacoes"
+        ],
+        "summary": "Excluir anotação",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/exercicios": {
+      "get": {
+        "tags": [
+          "Exercicios"
+        ],
+        "summary": "Listar exercícios",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/exercicios/realizados": {
+      "get": {
+        "tags": [
+          "Exercicios"
+        ],
+        "summary": "Listar exercícios realizados",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/exercicios/{id}": {
+      "get": {
+        "tags": [
+          "Exercicios"
+        ],
+        "summary": "Consultar exercício",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/exercicios/{id}/realizacoes": {
+      "post": {
+        "tags": [
+          "Exercicios"
+        ],
+        "summary": "Registrar realização",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gamificacao/resumo": {
+      "get": {
+        "tags": [
+          "Gamificacao"
+        ],
+        "summary": "Consultar nível, XP e progresso",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/gamificacao/conquistas": {
+      "get": {
+        "tags": [
+          "Gamificacao"
+        ],
+        "summary": "Listar conquistas",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/gamificacao/historico-xp": {
+      "get": {
+        "tags": [
+          "Gamificacao"
+        ],
+        "summary": "Consultar histórico de XP",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/capivara/catalogo": {
+      "get": {
+        "tags": [
+          "Capivara"
+        ],
+        "summary": "Listar catálogo de peças",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/capivara/inventario": {
+      "get": {
+        "tags": [
+          "Capivara"
+        ],
+        "summary": "Consultar inventário",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/capivara/equipadas": {
+      "get": {
+        "tags": [
+          "Capivara"
+        ],
+        "summary": "Consultar peças equipadas",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/capivara/pecas/{idPeca}/equipar": {
+      "post": {
+        "tags": [
+          "Capivara"
+        ],
+        "summary": "Equipar peça",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "idPeca",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/capivara/categorias/{idCategoria}/equipada": {
+      "delete": {
+        "tags": [
+          "Capivara"
+        ],
+        "summary": "Desequipar categoria",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "idCategoria",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/musicas/buscar": {
+      "get": {
+        "tags": [
+          "Musicas"
+        ],
+        "summary": "Pesquisar faixas no Jamendo",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/musicas/categorias": {
+      "get": {
+        "tags": [
+          "Musicas"
+        ],
+        "summary": "Listar categorias musicais",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/musicas/favoritas": {
+      "get": {
+        "tags": [
+          "Musicas"
+        ],
+        "summary": "Listar músicas favoritas",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Musicas"
+        ],
+        "summary": "Adicionar música favorita",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/musicas/favoritas/{idMusica}": {
+      "delete": {
+        "tags": [
+          "Musicas"
+        ],
+        "summary": "Remover música favorita",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "idMusica",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/notificacoes": {
+      "get": {
+        "tags": [
+          "Notificacoes"
+        ],
+        "summary": "Listar notificações",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/notificacoes/ler-todas": {
+      "patch": {
+        "tags": [
+          "Notificacoes"
+        ],
+        "summary": "Marcar todas como lidas",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notificacoes/{id}/ler": {
+      "patch": {
+        "tags": [
+          "Notificacoes"
+        ],
+        "summary": "Marcar notificação como lida",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/preferencias": {
+      "get": {
+        "tags": [
+          "Preferencias"
+        ],
+        "summary": "Consultar preferências",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Preferencias"
+        ],
+        "summary": "Atualizar preferências",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/catalogos/{catalogo}": {
+      "get": {
+        "tags": [
+          "Catalogos"
+        ],
+        "summary": "Consultar catálogo permitido",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "catalogo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/integracao-instituicao/indicadores/turmas/{idTurma}": {
+      "get": {
+        "tags": [
+          "Integracao interna"
+        ],
+        "summary": "Fornecer indicadores coletivos protegidos por credencial de serviço",
+        "responses": {
+          "200": {
+            "description": "Operação concluída. Resposta no envelope padrão Bloom, com blocos em response."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Autenticação/credencial inválida."
+          },
+          "403": {
+            "description": "Operação não autorizada."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "409": {
+            "description": "Conflito de registro."
+          },
+          "503": {
+            "description": "Serviço externo indisponível."
+          }
+        },
+        "security": [
+          {
+            "integrationKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "idTurma",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/arquivos/{nomeArquivo}": {
+      "get": {
+        "tags": [
+          "Armazenamento"
+        ],
+        "summary": "Baixar arquivo pessoal ou mídia institucional autorizada",
+        "description": "Arquivos pessoais são obtidos no armazenamento do estudante. Nomes de arquivos institucionais são encaminhados ao gateway privado da API de Instituição; a chave interna nunca é exposta ao aplicativo.",
+        "parameters": [
+          {
+            "name": "nomeArquivo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Arquivo transmitido.",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/*": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token do estudante ausente, inválido ou expirado."
+          },
+          "403": {
+            "description": "Estudante sem vínculo ou sem permissão para acessar o arquivo."
+          },
+          "404": {
+            "description": "Arquivo ou evidência não encontrado."
+          },
+          "503": {
+            "description": "API de Instituição ou armazenamento indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "X-Platform",
+          "in": "header",
+          "required": false,
+          "description": "Enviar android no aplicativo Bloom Mobile. A Web não envia este cabeçalho e preserva seu fluxo atual.",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "android"
+            ]
+          }
+        },
+        {
+          "name": "X-Bloom-Diario-Token",
+          "in": "header",
+          "required": false,
+          "description": "diario_access_token emitido pela API de Autenticação V4. Obrigatório em Android quando existir dispositivo ativo com diario_habilitado=1.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "/denuncias/{id}/evidencias/{idEvidencia}": {
+      "get": {
+        "tags": [
+          "Denuncias"
+        ],
+        "summary": "Baixar evidência de denúncia própria",
+        "description": "A API Estudante consulta a API de Instituição pelo gateway privado. A API de Instituição confirma que a evidência pertence à denúncia do estudante autenticado antes de transmitir o arquivo.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "idEvidencia",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Evidência transmitida.",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Identificador inválido."
+          },
+          "401": {
+            "description": "Token do estudante ausente, inválido ou expirado."
+          },
+          "403": {
+            "description": "Estudante sem vínculo ou sem permissão para acessar o arquivo."
+          },
+          "404": {
+            "description": "Arquivo ou evidência não encontrado."
+          },
+          "503": {
+            "description": "API de Instituição ou armazenamento indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/diarios/marca-paginas": {
+      "get": {
+        "tags": [
+          "Diario"
+        ],
+        "summary": "Listar registros marcados completos",
+        "description": "Sem filtros retorna todos os registros do estudante com marca_pagina=true. Envie apenas cor para retornar todos os registros daquela cor. Envie nome e cor juntos para retornar os registros do mesmo marca-página. Cada item inclui fotos e fatores de impacto.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "nome",
+            "in": "query",
+            "required": false,
+            "description": "Nome exato do marca-página; deve ser enviado junto com cor.",
+            "schema": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          {
+            "name": "cor",
+            "in": "query",
+            "required": false,
+            "description": "Cor do marca-página.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "verde",
+                "lavanda",
+                "terra-cota",
+                "lago",
+                "ambar",
+                "rosa"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída no envelope padrão Bloom."
+          },
+          "400": {
+            "description": "Parâmetros inválidos."
+          },
+          "401": {
+            "description": "Token JWT ausente ou inválido."
+          },
+          "403": {
+            "description": "Estudante sem autorização para o recurso."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "503": {
+            "description": "API de Instituição indisponível."
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "X-Platform",
+          "in": "header",
+          "required": false,
+          "description": "Enviar android no aplicativo Bloom Mobile. A Web não envia este cabeçalho e preserva seu fluxo atual.",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "android"
+            ]
+          }
+        },
+        {
+          "name": "X-Bloom-Diario-Token",
+          "in": "header",
+          "required": false,
+          "description": "diario_access_token emitido pela API de Autenticação V4. Obrigatório em Android quando existir dispositivo ativo com diario_habilitado=1.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "/eventos/{id}/pagamentos": {
+      "post": {
+        "tags": [
+          "Eventos"
+        ],
+        "summary": "Iniciar pagamento Pix de evento pago",
+        "description": "Encaminha a solicitação ao gateway privado da API de Instituição V4. O Access Token do Mercado Pago permanece exclusivamente na API de Instituição. Para eventos gratuitos, não utilizar esta rota; usar POST /eventos/{id}/participacao.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "Chave estável da tentativa; reutilize a mesma chave após timeout/reenvio.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "pattern": "^[A-Za-z0-9._:-]+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pagamento criado ou tentativa existente retornada; contém QR Code Pix e status."
+          },
+          "400": {
+            "description": "Evento gratuito, chave inválida ou dados inconsistentes."
+          },
+          "401": {
+            "description": "Token JWT inválido."
+          },
+          "404": {
+            "description": "Evento indisponível ou não localizado."
+          },
+          "409": {
+            "description": "Conflito com outra tentativa de pagamento."
+          },
+          "503": {
+            "description": "Gateway institucional ou Mercado Pago indisponível."
+          }
+        }
+      }
+    },
+    "/eventos/{id}/pagamentos/{idPagamento}": {
+      "get": {
+        "tags": [
+          "Eventos"
+        ],
+        "summary": "Consultar pagamento de evento",
+        "description": "Consulta o pagamento pertencente ao estudante autenticado por meio da API de Instituição V4. Não consulta o Mercado Pago diretamente pelo aplicativo.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "idPagamento",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída no envelope padrão Bloom."
+          },
+          "400": {
+            "description": "Parâmetros inválidos."
+          },
+          "401": {
+            "description": "Token JWT ausente ou inválido."
+          },
+          "403": {
+            "description": "Estudante sem autorização para o recurso."
+          },
+          "404": {
+            "description": "Recurso não encontrado."
+          },
+          "503": {
+            "description": "API de Instituição indisponível."
+          }
+        }
+      }
+    },
+    "/autenticacao/biometria/desafios/login": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Criar desafio público para login biométrico",
+        "responses": {
+          "200": {
+            "description": "Operação concluída com resposta no envelope padrão Bloom."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Credencial, desafio ou autorização inválida."
+          },
+          "403": {
+            "description": "Perfil não autorizado."
+          },
+          "409": {
+            "description": "Conflito ou condição não atendida."
+          },
+          "503": {
+            "description": "API de Autenticação indisponível."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id_dispositivo"
+                ],
+                "properties": {
+                  "id_dispositivo": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Rota pública. O dispositivo identifica a chave pública previamente registrada."
+      }
+    },
+    "/autenticacao/biometria/login": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Validar assinatura e realizar login biométrico",
+        "responses": {
+          "200": {
+            "description": "Operação concluída com resposta no envelope padrão Bloom."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Credencial, desafio ou autorização inválida."
+          },
+          "403": {
+            "description": "Perfil não autorizado."
+          },
+          "409": {
+            "description": "Conflito ou condição não atendida."
+          },
+          "503": {
+            "description": "API de Autenticação indisponível."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id_desafio",
+                  "id_dispositivo",
+                  "assinatura"
+                ],
+                "properties": {
+                  "id_desafio": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "id_dispositivo": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "assinatura": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Rota pública. Retorna access_token e refresh_token quando a assinatura ECDSA-P256-SHA256 for válida."
+      }
+    },
+    "/autenticacao/biometria/dispositivos/desafios": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Criar desafio para cadastrar chave pública do dispositivo",
+        "responses": {
+          "200": {
+            "description": "Operação concluída com resposta no envelope padrão Bloom."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Credencial, desafio ou autorização inválida."
+          },
+          "403": {
+            "description": "Perfil não autorizado."
+          },
+          "409": {
+            "description": "Conflito ou condição não atendida."
+          },
+          "503": {
+            "description": "API de Autenticação indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "nome_dispositivo",
+                  "plataforma",
+                  "chave_publica"
+                ],
+                "properties": {
+                  "nome_dispositivo": {
+                    "type": "string"
+                  },
+                  "plataforma": {
+                    "type": "string",
+                    "enum": [
+                      "android"
+                    ]
+                  },
+                  "chave_publica": {
+                    "type": "string"
+                  },
+                  "login_habilitado": {
+                    "type": "boolean"
+                  },
+                  "diario_habilitado": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/autenticacao/biometria/dispositivos": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Registrar dispositivo após prova criptográfica",
+        "responses": {
+          "200": {
+            "description": "Operação concluída com resposta no envelope padrão Bloom."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Credencial, desafio ou autorização inválida."
+          },
+          "403": {
+            "description": "Perfil não autorizado."
+          },
+          "409": {
+            "description": "Conflito ou condição não atendida."
+          },
+          "503": {
+            "description": "API de Autenticação indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id_desafio",
+                  "assinatura",
+                  "chave_publica",
+                  "nome_dispositivo",
+                  "plataforma"
+                ],
+                "properties": {
+                  "id_desafio": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "assinatura": {
+                    "type": "string"
+                  },
+                  "chave_publica": {
+                    "type": "string"
+                  },
+                  "nome_dispositivo": {
+                    "type": "string"
+                  },
+                  "plataforma": {
+                    "type": "string",
+                    "enum": [
+                      "android"
+                    ]
+                  },
+                  "login_habilitado": {
+                    "type": "boolean"
+                  },
+                  "diario_habilitado": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Listar dispositivos biométricos do estudante",
+        "responses": {
+          "200": {
+            "description": "Operação concluída com resposta no envelope padrão Bloom."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Credencial, desafio ou autorização inválida."
+          },
+          "403": {
+            "description": "Perfil não autorizado."
+          },
+          "409": {
+            "description": "Conflito ou condição não atendida."
+          },
+          "503": {
+            "description": "API de Autenticação indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/autenticacao/biometria/dispositivos/{idDispositivo}/preferencias": {
+      "patch": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Atualizar preferências independentes de login e Diário",
+        "responses": {
+          "200": {
+            "description": "Operação concluída com resposta no envelope padrão Bloom."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Credencial, desafio ou autorização inválida."
+          },
+          "403": {
+            "description": "Perfil não autorizado."
+          },
+          "409": {
+            "description": "Conflito ou condição não atendida."
+          },
+          "503": {
+            "description": "API de Autenticação indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "minProperties": 1,
+                "properties": {
+                  "login_habilitado": {
+                    "type": "boolean"
+                  },
+                  "diario_habilitado": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "idDispositivo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/autenticacao/biometria/dispositivos/{idDispositivo}": {
+      "delete": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Revogar dispositivo e suas sessões biométricas",
+        "responses": {
+          "200": {
+            "description": "Operação concluída com resposta no envelope padrão Bloom."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Credencial, desafio ou autorização inválida."
+          },
+          "403": {
+            "description": "Perfil não autorizado."
+          },
+          "409": {
+            "description": "Conflito ou condição não atendida."
+          },
+          "503": {
+            "description": "API de Autenticação indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "idDispositivo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/autenticacao/biometria/sessoes/atual": {
+      "delete": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Encerrar sessão biométrica atual",
+        "responses": {
+          "200": {
+            "description": "Operação concluída com resposta no envelope padrão Bloom."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Credencial, desafio ou autorização inválida."
+          },
+          "403": {
+            "description": "Perfil não autorizado."
+          },
+          "409": {
+            "description": "Conflito ou condição não atendida."
+          },
+          "503": {
+            "description": "API de Autenticação indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/autenticacao/biometria/diario/desafios": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Criar desafio para desbloquear o Diário",
+        "responses": {
+          "200": {
+            "description": "Operação concluída com resposta no envelope padrão Bloom."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Credencial, desafio ou autorização inválida."
+          },
+          "403": {
+            "description": "Perfil não autorizado."
+          },
+          "409": {
+            "description": "Conflito ou condição não atendida."
+          },
+          "503": {
+            "description": "API de Autenticação indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id_dispositivo"
+                ],
+                "properties": {
+                  "id_dispositivo": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/autenticacao/biometria/diario/autorizar": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Autorizar Diário por assinatura biométrica",
+        "responses": {
+          "200": {
+            "description": "Operação concluída com resposta no envelope padrão Bloom."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Credencial, desafio ou autorização inválida."
+          },
+          "403": {
+            "description": "Perfil não autorizado."
+          },
+          "409": {
+            "description": "Conflito ou condição não atendida."
+          },
+          "503": {
+            "description": "API de Autenticação indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id_desafio",
+                  "id_dispositivo",
+                  "assinatura"
+                ],
+                "properties": {
+                  "id_desafio": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "id_dispositivo": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "assinatura": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/autenticacao/biometria/diario/senha": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "summary": "Autorizar Diário revalidando a senha Bloom",
+        "responses": {
+          "200": {
+            "description": "Operação concluída com resposta no envelope padrão Bloom."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Credencial, desafio ou autorização inválida."
+          },
+          "403": {
+            "description": "Perfil não autorizado."
+          },
+          "409": {
+            "description": "Conflito ou condição não atendida."
+          },
+          "503": {
+            "description": "API de Autenticação indisponível."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "senha"
+                ],
+                "properties": {
+                  "senha": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Para contas exclusivamente sociais sem senha Padrao, a API de Autenticação retorna 409 BIOMETRIA_SENHA_NAO_CADASTRADA."
+      }
+    }
+  }
+}
