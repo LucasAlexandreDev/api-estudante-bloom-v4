@@ -47,6 +47,7 @@ const obterAulaValidada = async (request, idAula) => {
         return null
     }
 
+    if (aula.status_avaliacao === 'futura') return null
     return aula
 }
 
@@ -109,6 +110,7 @@ const montarDetalhe = async (idAluno, registro) => {
         },
         aula: {
             id_materia_turma : Number(registro.id_materia_turma),
+            id_aula          : registro.id_aula_ocorrencia ? Number(registro.id_aula_ocorrencia) : null,
             id_materia       : Number(registro.id_materia),
             disciplina       : registro.materia,
             sigla            : registro.sigla_materia,
@@ -239,7 +241,7 @@ const criar = async (request, response) => {
             id_materia_turma   : Number(aula.id_materia_turma),
             id_aula_ocorrencia : aula.id_aula_ocorrencia ? Number(aula.id_aula_ocorrencia) : null,
             data_aula          : aula.data_aula,
-            data_avaliacao     : new Date().toISOString().slice(0, 10),
+            data_avaliacao     : new Intl.DateTimeFormat('sv-SE', {timeZone:process.env.BLOOM_TIMEZONE || 'America/Sao_Paulo'}).format(new Date()),
             id_humor           : Number(humor.id),
             anonima            : converterBooleanoBanco(dados.anonimo === undefined ? true : dados.anonimo),
             descricao          : dados.relato_texto || null,

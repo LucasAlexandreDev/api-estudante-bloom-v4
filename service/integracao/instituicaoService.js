@@ -100,7 +100,7 @@ const requisitar = async (caminho, opcoes = {}) => {
         })
 
         body = formulario
-    } else if (opcoes.dados !== undefined) {
+    } else if (!['GET','HEAD'].includes(metodo) && opcoes.dados !== undefined) {
         headers['Content-Type'] = 'application/json'
         body                    = JSON.stringify(opcoes.dados)
     }
