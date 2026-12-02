@@ -45,18 +45,25 @@ const obterIndicadoresTurma = async (request, response) => {
         const totalMatriculados     = idsAlunosMatriculados.length
 
         // Os IDs dos alunos existem somente dentro desta rotina e nunca saem na resposta
-        const avaliacoes = await knex('vw_avaliacoes_materia_estudante')
+        const avaliacoes = totalMatriculados ? await knex('vw_avaliacoes_materia_estudante')
             .where({ id_turma: idTurma })
+            .whereIn('id_aluno', idsAlunosMatriculados)
             .whereBetween('data_avaliacao', [periodo.inicio, periodo.fim])
             .select('id_avaliacao_materia', 'id_aluno', 'data_hora_registro', 'categoria_analitica')
-            .orderBy('data_hora_registro', 'desc')
+            .orderBy('data_hora_registro', 'desc') : []
 
         const alunosRespondentes = new Set(avaliacoes.map((item) => Number(item.id_aluno)))
         const amostra            = alunosRespondentes.size
-        const minimo             = Math.max(10, Number(process.env.INDICADORES_MINIMO_ALUNOS || 10))
+        // Exige pelo menos um terço dos matriculados ativos (arredondado para cima).
+        // O piso opcional permite proteger turmas pequenas em produção.
+        const pisoPrivacidade = Number(process.env.INDICADORES_PISO_PRIVACIDADE ?? 1)
+        if (!Number.isSafeInteger(pisoPrivacidade) || pisoPrivacidade < 1) {
+            throw new Error('INDICADORES_PISO_PRIVACIDADE deve ser um inteiro positivo.')
+        }
+        const minimo = Math.max(pisoPrivacidade, Math.ceil(totalMatriculados / 3))
 
-        // Protege turmas pequenas: nem a quantidade exata de respondentes é devolvida
-        if (amostra < minimo || totalMatriculados < minimo) {
+        // Não devolve contagens de respondentes nem indicadores quando a amostra é insuficiente.
+        if (totalMatriculados === 0 || amostra < minimo) {
             return enviarResposta(response, 'SUCESSO', {
                 turma                  : { id: idTurma },
                 periodo                : periodo,
